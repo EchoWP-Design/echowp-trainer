@@ -13,8 +13,11 @@ import 'package:intl/date_symbol_data_local.dart';
 
 final _now = DateTime(2026, 11, 23, 10, 0);
 
+/// Token läuft einen Tag nach der echten Uhrzeit ab: der Garmin-Client prüft die Gültigkeit
+/// mit DateTime.now(), nicht mit der Test-Uhr _now (sonst schlägt der Test ab 24.11.2026 fehl).
 String _jwt() {
-  final payload = base64Url.encode(utf8.encode(jsonEncode({'exp': _now.millisecondsSinceEpoch ~/ 1000 + 86400})));
+  final exp = DateTime.now().millisecondsSinceEpoch ~/ 1000 + 86400;
+  final payload = base64Url.encode(utf8.encode(jsonEncode({'exp': exp})));
   return 'h.${payload.replaceAll('=', '')}.s';
 }
 
