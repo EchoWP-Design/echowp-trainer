@@ -27,5 +27,15 @@ const fs = require('fs');
    <div style="width:256px;height:256px;border-radius:50%;overflow:hidden"><img src="data:image/svg+xml;base64,${svgM}" width="256"></div>
    <img src="data:image/svg+xml;base64,${svgR}" width="48"></body>`);
   await p.screenshot({ path: process.argv[3] });
+  // Flutter-App (optional drittes Argument): 1024er PNGs für flutter_launcher_icons
+  if (process.argv[4]) {
+    const A = process.argv[4];
+    await p.setViewportSize({ width: 1024, height: 1024 });
+    for (const n of ['icon', 'icon_foreground', 'icon_monochrome']) {
+      const s = fs.readFileSync(`${A}/${n}.svg`, 'utf8');
+      await p.setContent(`<html><body style="margin:0;background:transparent">${s}</body></html>`);
+      await p.screenshot({ path: `${A}/${n}.png`, omitBackground: true });
+    }
+  }
   await b.close();
 })();
