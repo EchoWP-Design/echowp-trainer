@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'app_state.dart';
+import 'screens/calisthenics_screen.dart';
 import 'screens/coach_screen.dart';
 import 'screens/data_screen.dart';
 import 'screens/food_screen.dart';
@@ -93,7 +94,15 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final st = context.watch<AppState>();
-    const pages = [TodayScreen(), WeekScreen(), FoodScreen(), JournalScreen(), CoachScreen(), DataScreen()];
+    const pages = [
+      TodayScreen(),
+      WeekScreen(),
+      CalisthenicsScreen(),
+      FoodScreen(),
+      JournalScreen(),
+      CoachScreen(),
+      DataScreen()
+    ];
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -127,7 +136,12 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                   ),
                 ],
               ),
-            Expanded(child: IndexedStack(index: _tab, children: pages)),
+            Expanded(
+              child: IndexedStack(index: _tab, children: [
+                // Animationen nur im sichtbaren Bereich laufen lassen
+                for (final (i, p) in pages.indexed) TickerMode(enabled: i == _tab, child: p),
+              ]),
+            ),
           ],
         ),
       ),
@@ -137,6 +151,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
         destinations: const [
           NavigationDestination(icon: Icon(Icons.bolt), label: 'Heute'),
           NavigationDestination(icon: Icon(Icons.calendar_view_week), label: 'Woche'),
+          NavigationDestination(icon: Icon(Icons.sports_gymnastics), label: 'Cali', tooltip: 'Calisthenics'),
           NavigationDestination(icon: Icon(Icons.restaurant), label: 'Essen'),
           NavigationDestination(icon: Icon(Icons.edit_note), label: 'Journal'),
           NavigationDestination(icon: Icon(Icons.forum_outlined), label: 'Coach'),

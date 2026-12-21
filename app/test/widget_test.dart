@@ -219,7 +219,7 @@ void main() {
     await tester.pumpWidget(TrainerApp(state: st));
     await tester.pumpAndSettle();
     expect(find.text('BEREITSCHAFT'), findsOneWidget);
-    for (final tab in ['Woche', 'Essen', 'Journal', 'Coach', 'Daten', 'Heute']) {
+    for (final tab in ['Woche', 'Cali', 'Essen', 'Journal', 'Coach', 'Daten', 'Heute']) {
       await tester.tap(find.text(tab).last);
       await tester.pumpAndSettle();
       await tester.drag(find.byType(Scrollable).first, const Offset(0, -2000));
