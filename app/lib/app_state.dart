@@ -4,6 +4,7 @@ library;
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import 'logic/calisthenics.dart';
 import 'logic/dates.dart';
 import 'logic/disciplines.dart';
 import 'logic/endurance.dart';
@@ -122,6 +123,44 @@ class AppState extends ChangeNotifier {
 
   void setDisciplines(List<DisciplineGoal> list) {
     store.setSetting('disciplines', [for (final g in list.take(maxDisciplines)) g.toJson()]);
+    notifyListeners();
+  }
+
+  // ---------------------------------------------------------------- Calisthenics
+  bool get kneeFriendly => store.setting('knee_friendly') == true;
+
+  /// 'home' oder 'gym'
+  String get caliPlace => store.setting('cali_place') == 'gym' ? 'gym' : 'home';
+
+  void setCaliPlace(String place) {
+    store.setSetting('cali_place', place);
+    notifyListeners();
+  }
+
+  Map get caliLevels => (store.setting('cali_levels') as Map?) ?? const {};
+
+  List<CaliItem> get caliToday => caliWorkout(caliLevels, kneeFriendly: kneeFriendly);
+
+  int caliLevelOf(CaliPattern p) => caliLevelIndex(caliLevels, p, kneeFriendly: kneeFriendly);
+
+  void setCaliLevel(CaliPattern p, int index) {
+    final n = p.levelsFor(kneeFriendly: kneeFriendly).length;
+    store.setSetting('cali_levels', {...caliLevels, p.key: index.clamp(0, n - 1)});
+    notifyListeners();
+  }
+
+  List<String> get caliDone => [...((store.setting('cali_done') as List?) ?? const []).whereType<String>()];
+
+  bool get caliDoneToday => caliDone.contains(iso(today));
+
+  int get caliDoneThisWeek {
+    final ws = weekStartOf(today);
+    return caliDoneInWeek(caliDone, iso(ws), iso(addDays(ws, 6)));
+  }
+
+  void toggleCaliToday() {
+    final d = iso(today);
+    store.setSetting('cali_done', caliDoneToday ? (caliDone..remove(d)) : caliMarkDone(caliDone, d));
     notifyListeners();
   }
 

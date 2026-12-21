@@ -7,7 +7,7 @@ Video [„Garmin + Claude = mein eigener Performance-Coach“](https://www.youtu
 Garmin sammelt die Daten, die App macht daraus einen Tagesplan, eine Trainingswoche und
 einen Coach, mit dem man reden kann.
 
-**Aktuelle Version: 1.4.1** (Android-App) – Download unter [Releases](https://github.com/EchoWP-Design/echowp-trainer/releases/latest)
+**Aktuelle Version: 1.5.0** (Android-App) – Download unter [Releases](https://github.com/EchoWP-Design/echowp-trainer/releases/latest)
 
 ![Dashboard](docs/img/heute.png)
 
@@ -27,6 +27,11 @@ einen Coach, mit dem man reden kann.
   erledigte Einheiten je Disziplin.
 - **Kalender** (Server-Version): Der Plan steht als abonnierbarer iCal-Feed bereit
   (Google Kalender → „Per URL hinzufügen“).
+- **Calisthenics für Einsteiger** (ab App 1.5, Reiter „Cali“): Training mit dem eigenen
+  Körpergewicht ab null. Vier Bewegungen (Drücken, Ziehen, Beine, Rumpf) mit je 4–5 Stufen,
+  z. B. Wand-Liegestütz bis Liegestütz, Hängen bis Klimmzug. Jede Übung zuhause und im Studio,
+  mit animierter Figur, Schritten und typischen Fehlern. „Knieschonend“ blendet einbeinige
+  Kniebeugen aus. Einheit des Tages, Wochenziel 3 Einheiten, Stufe hochsetzen per Knopf.
 - **Chat** mit dem Coach, auch um den Wochenplan umzubauen („Montag Termin, verschieb das“).
 - **Journal** mit Gefühlsfeedback (Stimmung, Energie, Motivation, Muskelkater, Stress),
   Gewicht, Notizen sowie RPE und Feedback zu jedem Training.
